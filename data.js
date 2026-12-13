@@ -110,7 +110,8 @@ window.PORTFOLIO = [
       "assets/p23.webp",
       "assets/p24.webp",
       "assets/p25.webp"
-    ]
+    ],
+    "video": "assets/uploads/830f353b-5363-4fc8-b2d1-92571e24411a.mp4"
   }
 ];
 window.SITE_SETTINGS = {
