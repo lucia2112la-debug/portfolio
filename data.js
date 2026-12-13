@@ -113,5 +113,8 @@ window.PORTFOLIO = [
     ]
   }
 ];
-// Fill these fields after preparing public contact information and final files.
-window.SITE_SETTINGS = {email:'',showreel:'',pdf:''};
+window.SITE_SETTINGS = {
+  "email": "lucia2112la@gmail.com",
+  "showreel": "",
+  "pdf": ""
+};
