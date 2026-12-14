@@ -14,7 +14,7 @@ function checkFile(f,kind){if(!f||!f.size)throw Error('空白檔案');if(f.size>
 function stage(f,kind='motion'){let ext=checkFile(f,kind),path='assets/uploads/'+crypto.randomUUID()+'.'+ext;staged.set(path,f);return path}
 function preview(parent,src,kind='motion',title='素材預覽'){
  let info=PortfolioMedia.parse(src,kind);if(!src)return;if(!info){el('small','網址或格式無法辨識。',parent);return}
- if(info.type==='youtube'||info.type==='vimeo'){let b=btn('▶ 預覽 '+(info.type==='youtube'?'YouTube':'Vimeo'),parent,()=>{let f=el('iframe','',parent);f.src=info.url;f.title=title;f.allowFullscreen=true;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';b.remove()});let a=el('a','另開影片 ↗',parent);a.href=info.watch;a.target='_blank';a.rel='noopener';return}
+ if(info.type==='youtube'||info.type==='vimeo'){let b=btn('▶ 預覽 '+(info.type==='youtube'?'YouTube':'Vimeo'),parent,()=>{let f=el('iframe','');f.title=title;f.allowFullscreen=true;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.referrerPolicy='strict-origin-when-cross-origin';f.src=info.url;parent.append(f);b.remove()});let a=el('a','另開影片 ↗',parent);a.href=info.watch;a.target='_blank';a.rel='noopener';return}
  if(info.type==='pdf')return;
  let m=el(info.type==='image'?'img':'video','',parent);let local=staged.get(src);if(local){let u=URL.createObjectURL(local);previewURLs.add(u);m.src=u}else m.src=info.url.startsWith('assets/')?'../'+info.url:info.url;if(info.type==='video'){m.controls=true;m.preload='metadata';m.playsInline=true}else m.alt=title;
  m.onerror=()=>{if(m.isConnected)el('small','目前無法預覽；請確認檔案或等待網站部署完成。',parent)};
