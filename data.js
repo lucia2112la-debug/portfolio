@@ -116,6 +116,6 @@ window.PORTFOLIO = [
 ];
 window.SITE_SETTINGS = {
   "email": "lucia2112la@gmail.com",
-  "showreel": "",
+  "showreel": "https://youtu.be/x11wEHnDDsY",
   "pdf": ""
 };
